@@ -1,19 +1,31 @@
-# 💬 Chatbot template
+# 🎀 아이돌 자컨 VLOG 편집기
 
-A simple Streamlit app that shows how to build a chatbot using OpenAI's GPT-3.5.
+아이돌 **자체 콘텐츠(자컨)** 감성으로 영상을 보여주는 Streamlit 앱입니다.
+세로 캠코더 프레임, `REC` 오버레이, 타임코드/날짜 스탬프, 귀여운 **자막(자막 편집기 포함)**,
+이모지 스티커, 하트 뿅뿅 이펙트, 인트로 타이틀 카드까지 자컨 편집 스타일 그대로 재현했어요.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://chatbot-template.streamlit.app/)
+## 주요 기능
 
-### How to run it on your own machine
+- 📼 **캠코더 UI** — 세로 프레임 + REC 점멸, 프레이밍 코너, 실시간 타임코드/날짜 스탬프
+- 💬 **자막 편집기** — 사이드바에서 `시작초 | 내용` 형식으로 자막을 실시간 편집
+- 🎀 **테마 컬러** — 핑크 · 민트 · 라벤더 · 코랄 프리셋
+- ✨ **영상 필터** — 비비드 / 소프트 / 레트로 캠 / 없음
+- 💕 **꾸미기** — 이모지 스티커 & 하트 뿅뿅 이펙트 토글
+- 🎬 **인트로 타이틀 카드** — 재생 초반 페이드아웃
 
-1. Install the requirements
+## 실행 방법
+
+1. 필요한 패키지 설치
 
    ```
    $ pip install -r requirements.txt
    ```
 
-2. Run the app
+2. 앱 실행
 
    ```
    $ streamlit run streamlit_app.py
    ```
+
+영상 파일은 `assets/jacontent.mp4` 에 있으며, 다른 영상으로 바꾸려면
+같은 경로에 mp4 파일을 교체하면 됩니다.
