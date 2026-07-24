@@ -137,8 +137,8 @@ def main() -> None:
         # BGM 믹싱: 원본 앰비언스는 낮게, 합성 BGM을 메인으로
         fc = (
             f"[0:v]{vfilter}[v];"
-            "[0:a]volume=0.14[oa];"
-            "[1:a]volume=0.9[bg];"
+            "[0:a]volume=0.7[oa];"
+            "[1:a]volume=0.32[bg];"
             "[oa][bg]amix=inputs=2:duration=first:normalize=0[a]"
         )
         cmd = common + [
