@@ -14,6 +14,7 @@ SRC = ROOT / "assets" / "jacontent.mp4"
 OUT = ROOT / "assets" / "jacontent_subtitled.mp4"
 ASS = ROOT / "assets" / "jacontent.ass"
 FONTS_DIR = ROOT / "assets" / "fonts"
+BGM = ROOT / "assets" / "bgm.wav"   # 있으면 원본 오디오와 믹싱 (tools/build_bgm.py)
 
 W, H = 768, 1168
 DUR = 15.04
@@ -115,24 +116,45 @@ def main() -> None:
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
 
     # 자막 하드섭 + 살짝 비비드 필터(자컨 톤)
-    vf = (
+    vfilter = (
         f"subtitles={ASS.as_posix()}:fontsdir={FONTS_DIR.as_posix()},"
         "eq=saturation=1.22:contrast=1.05:brightness=0.02,"
         "vignette=PI/5"
     )
-    cmd = [
+
+    common = [
         ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
         "-i", SRC.as_posix(),
-        "-vf", vf,
-        "-map", "0:v:0", "-map", "0:a:0?",
+    ]
+    venc = [
         "-c:v", "libx264", "-preset", "medium", "-crf", "20",
         "-pix_fmt", "yuv420p", "-profile:v", "high",
-        "-c:a", "aac", "-b:a", "128k",
+        "-c:a", "aac", "-b:a", "160k",
         "-movflags", "+faststart",
-        OUT.as_posix(),
     ]
+
+    if BGM.exists():
+        # BGM 믹싱: 원본 앰비언스는 낮게, 합성 BGM을 메인으로
+        fc = (
+            f"[0:v]{vfilter}[v];"
+            "[0:a]volume=0.14[oa];"
+            "[1:a]volume=0.9[bg];"
+            "[oa][bg]amix=inputs=2:duration=first:normalize=0[a]"
+        )
+        cmd = common + [
+            "-i", BGM.as_posix(),
+            "-filter_complex", fc,
+            "-map", "[v]", "-map", "[a]",
+        ] + venc + [OUT.as_posix()]
+    else:
+        cmd = common + [
+            "-vf", vfilter,
+            "-map", "0:v:0", "-map", "0:a:0?",
+        ] + venc + [OUT.as_posix()]
+
     subprocess.run(cmd, check=True)
-    print(f"OK -> {OUT}  ({OUT.stat().st_size/1_048_576:.1f} MB)")
+    tag = "자막+BGM" if BGM.exists() else "자막"
+    print(f"OK ({tag}) -> {OUT}  ({OUT.stat().st_size/1_048_576:.1f} MB)")
 
 
 if __name__ == "__main__":

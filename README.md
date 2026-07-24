@@ -35,7 +35,8 @@
 웹 오버레이가 아니라 **영상에 자막을 직접 구운 mp4**가 필요하면:
 
 ```
-$ python tools/build_subtitled.py
+$ python tools/build_bgm.py         # (선택) 자컨 감성 BGM + "뿅" 효과음 생성
+$ python tools/build_subtitled.py   # 자막 하드섭 + (있으면) BGM 믹싱
 ```
 
 - 결과물: `assets/jacontent_subtitled.mp4`
@@ -43,3 +44,7 @@ $ python tools/build_subtitled.py
   libass(ASS 자막)로 구워집니다.
 - 자막 문구/타이밍은 `tools/build_subtitled.py` 상단의 `CUES` 에서 편집하세요.
 - 캡션 폰트는 `assets/fonts/Jua-Regular.ttf`, 이모지는 시스템 폰트로 폴백됩니다.
+- **BGM**: `tools/build_bgm.py` 가 저작권 없는 밝은 C장조 팝 루프를
+  numpy로 합성해 `assets/bgm.wav` 로 저장합니다. 자막이 바뀌는 지점마다
+  "뿅" 효과음이 들어가고, `build_subtitled.py` 가 원본 앰비언스를 낮게
+  깔고 그 위에 BGM을 믹싱합니다. `assets/bgm.wav` 가 없으면 자막만 굽습니다.
