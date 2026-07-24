@@ -1,1 +1,3 @@
 streamlit
+# 자막 하드섭 mp4 렌더링 도구(tools/build_subtitled.py)에서 사용
+imageio-ffmpeg

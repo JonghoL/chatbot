@@ -342,3 +342,16 @@ st.markdown(
 )
 components.html(html, height=760, scrolling=False)
 st.caption("👈 사이드바에서 자막·테마·필터를 실시간으로 편집할 수 있어요.")
+
+# 자막이 박힌 mp4(하드섭) 다운로드 — tools/build_subtitled.py 로 생성한 결과물
+BURNED_PATH = Path(__file__).parent / "assets" / "jacontent_subtitled.mp4"
+if BURNED_PATH.exists():
+    st.divider()
+    st.markdown("#### 🎞️ 자막 박힌 영상 (하드섭)")
+    st.video(str(BURNED_PATH))
+    st.download_button(
+        "⬇️ 자막 영상 다운로드 (mp4)",
+        data=BURNED_PATH.read_bytes(),
+        file_name="jacontent_subtitled.mp4",
+        mime="video/mp4",
+    )

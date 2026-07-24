@@ -29,3 +29,17 @@
 
 영상 파일은 `assets/jacontent.mp4` 에 있으며, 다른 영상으로 바꾸려면
 같은 경로에 mp4 파일을 교체하면 됩니다.
+
+## 자막 박힌 mp4 뽑기 (하드섭)
+
+웹 오버레이가 아니라 **영상에 자막을 직접 구운 mp4**가 필요하면:
+
+```
+$ python tools/build_subtitled.py
+```
+
+- 결과물: `assets/jacontent_subtitled.mp4`
+- 렌더링에 `imageio-ffmpeg`(내장 ffmpeg) 를 사용하고, 자막은
+  libass(ASS 자막)로 구워집니다.
+- 자막 문구/타이밍은 `tools/build_subtitled.py` 상단의 `CUES` 에서 편집하세요.
+- 캡션 폰트는 `assets/fonts/Jua-Regular.ttf`, 이모지는 시스템 폰트로 폴백됩니다.
