@@ -35,11 +35,14 @@
 웹 오버레이가 아니라 **영상에 자막을 직접 구운 mp4**가 필요하면:
 
 ```
-$ python tools/build_bgm.py         # (선택) 자컨 감성 BGM + "뿅" 효과음 생성
-$ python tools/build_subtitled.py   # 자막 하드섭 + (있으면) BGM 믹싱
+$ python tools/build_bgm.py                    # (선택) 자컨 BGM + "뿅" 효과음 생성
+$ python tools/build_subtitled.py              # 모든 프로젝트 렌더
+$ python tools/build_subtitled.py jacontent2   # 특정 프로젝트만 렌더
 ```
 
-- 결과물: `assets/jacontent_subtitled.mp4`
+- 영상은 `tools/build_subtitled.py` 의 `PROJECTS` 딕셔너리로 관리합니다.
+  프로젝트마다 소스/자막/타이틀을 정의하고, 해상도·길이는 자동 감지됩니다.
+- 결과물(예): `assets/jacontent_subtitled.mp4`, `assets/jacontent2_subtitled.mp4`
 - 렌더링에 `imageio-ffmpeg`(내장 ffmpeg) 를 사용하고, 자막은
   libass(ASS 자막)로 구워집니다.
 - 자막 문구/타이밍은 `tools/build_subtitled.py` 상단의 `CUES` 에서 편집하세요.
